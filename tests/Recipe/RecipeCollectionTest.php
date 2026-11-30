@@ -47,26 +47,12 @@ final class RecipeCollectionTest extends TestCase
         self::assertSame('Süßes', $collection->category('suesses')->name);
     }
 
-    public function testNewestOnlyIncludesRecipesWithCreationDate(): void
-    {
-        $collection = new RecipeCollection([
-            $this->recipe('brot', 'alt', 'Alt', created: '2026-01-01'),
-            $this->recipe('brot', 'ohne-datum', 'Ohne Datum'),
-            $this->recipe('brot', 'neu', 'Neu', created: '2026-11-01'),
-        ]);
-
-        self::assertSame(['Neu', 'Alt'], array_map(
-            static fn (Recipe $recipe): string => $recipe->meta->title,
-            $collection->newest(3),
-        ));
-    }
 
     private function recipe(
         string $category,
         string $slug,
         string $title,
         string $categoryName = 'Kuchen',
-        ?string $created = null,
     ): Recipe {
         return new Recipe(
             $category,
@@ -78,7 +64,7 @@ final class RecipeCollectionTest extends TestCase
                 [new RecipeTime(TimeType::Preparation, 10)],
                 new RecipeYield(1),
                 Difficulty::Easy,
-                created: $created !== null ? new \DateTimeImmutable($created) : null,
+                created: null,
             ),
             '',
             new RecipeImage('/tmp/image.jpg', 'jpg', 1, 1),

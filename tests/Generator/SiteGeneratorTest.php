@@ -47,10 +47,11 @@ final class SiteGeneratorTest extends TestCase
         foreach ([
             'index.html', '404.html', 'brot/index.html', 'brot/brioche/index.html', 'kuchen/apfelkuchen/index.html',
             'assets/data/recipes.json', 'assets/images/brot--brioche.jpg', 'assets/css/style.css',
-            'assets/js/search.js', 'sitemap.xml', 'robots.txt', '.htaccess',
+            'assets/js/search.js', 'assets/static/background.webp', 'sitemap.xml', 'robots.txt', '.htaccess',
         ] as $file) {
             self::assertFileExists($out . '/' . $file);
         }
+        self::assertFileDoesNotExist($out . '/assets/static/background.original.jpg', 'originals are not published');
 
         $recipeHtml = (string) file_get_contents($out . '/brot/brioche/index.html');
         self::assertStringContainsString('<link rel="canonical" href="https://example.org/rezepte/brot/brioche/">', $recipeHtml);

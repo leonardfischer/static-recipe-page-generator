@@ -91,7 +91,7 @@ A complete example that uses every field and Markdown feature is in
 | `yield` | yes | `amount` (integer) and optional `unit` (default: "Portion"/"Portionen") |
 | `difficulty` | yes | `leicht`, `mittel` or `schwer` |
 | `tags` | no | list of keywords |
-| `created`, `updated` | no | dates as `YYYY-MM-DD`; only recipes with `created` appear under "Neueste Rezepte" |
+| `created`, `updated` | no | dates as `YYYY-MM-DD`; `created` is used by the sort option "Neueste zuerst" |
 | `image` | no | image file name in the recipe directory (default: `image.jpg`) |
 
 Each entry in `times` has a `type` – `preparation`, `cooking` or `resting` – the `minutes` and an
@@ -100,7 +100,7 @@ proofing phases. The total time is calculated automatically.
 
 ### content.md
 
-Regular Markdown with GitHub extensions: tables, task lists, strikethrough, autolinks, code blocks,
+Regular Markdown with GitHub extensions: tables, strikethrough, autolinks, code blocks,
 footnotes, definition lists, `{.class}` attributes and `[TOC]` for a table of contents. Raw HTML is
 escaped for security.
 
@@ -121,7 +121,6 @@ and any missing files.
 | `base_url` | absolute URL of the website, e.g. `https://rezepte.example.org` |
 | `robots` | who may crawl the site (see below) |
 | `pagination.per_page` | recipes per category page |
-| `home.newest_count` | number of newest recipes on the home page |
 | `default_image` | Open Graph image for pages without a recipe image |
 | `paths.*` | directories for recipes, output, templates and assets |
 | `markdown.*` | anchor prefix and link title of the heading permalinks |

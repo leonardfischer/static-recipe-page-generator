@@ -23,9 +23,6 @@ final class MarkdownServiceTest extends TestCase
             |---|---:|
             | Mehl | 500 g |
 
-            - [x] erledigt
-            - [ ] offen
-
             ~~alt~~ https://example.org
 
             ```php
@@ -35,7 +32,6 @@ final class MarkdownServiceTest extends TestCase
 
         self::assertStringContainsString('<table>', $html);
         self::assertStringContainsString('<td align="right">500 g</td>', $html);
-        self::assertStringContainsString('<input checked disabled type="checkbox" />', $html);
         self::assertStringContainsString('<del>alt</del>', $html);
         self::assertStringContainsString('<a href="https://example.org">https://example.org</a>', $html);
         self::assertStringContainsString('<code class="language-php">', $html);
@@ -77,6 +73,14 @@ final class MarkdownServiceTest extends TestCase
         self::assertStringNotContainsString('data:image', $html);
         self::assertStringNotContainsString('onclick="', $html);
         self::assertStringContainsString('&lt;b onclick', $html);
+    }
+
+    public function testRendersNoCheckboxesForTaskListSyntax(): void
+    {
+        $html = $this->markdown->render("- [ ] Teig kneten\n- [x] Backen")->html;
+
+        self::assertStringNotContainsString('<input', $html);
+        self::assertStringContainsString('<li>[ ] Teig kneten</li>', $html);
     }
 
     public function testIgnoresIdAttributesThatCouldClashWithThePageLayout(): void

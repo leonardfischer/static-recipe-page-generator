@@ -40,7 +40,7 @@ final class ExampleRecipeTest extends TestCase
         self::assertSame('Fluffy Pancakes', $recipe->meta->title);
         self::assertSame('8 pancakes', $recipe->meta->yield->text());
         self::assertSame(45, $recipe->meta->totalTime());
-        foreach (['table-of-contents', '<table>', 'type="checkbox"', '<dl>', 'class="text-success"', '<del>', 'footnote-ref', '&lt;script&gt;'] as $feature) {
+        foreach (['table-of-contents', '<table>', '<dl>', 'class="text-success"', '<del>', 'footnote-ref', '&lt;script&gt;'] as $feature) {
             self::assertStringContainsString($feature, $rendered->html);
         }
     }
