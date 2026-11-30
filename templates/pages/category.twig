@@ -6,16 +6,18 @@
 }) %}
 
 {% block content %}
-    <div class="container">
-        {% include 'components/breadcrumb.twig' with {items: [{label: category.name, path: null}]} only %}
-
-        <header class="mb-4">
-            <h1>{{ category.name }}</h1>
-            <p class="lead text-body-secondary">
+    <header class="page-banner">
+        <div class="container">
+            {% include 'components/breadcrumb.twig' with {items: [{label: category.name, path: null}]} only %}
+            <h1 class="display-6 fw-semibold">{{ category.name }}</h1>
+            <p class="lead mb-0">
                 {{ category.count }} {{ category.count == 1 ? 'Rezept' : 'Rezepte' }} in dieser Kategorie
                 {%- if pagination.total > 1 %} · Seite {{ pagination.current }} von {{ pagination.total }}{% endif %}
             </p>
-        </header>
+        </div>
+    </header>
+
+    <div class="container">
 
         <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
             {% for recipe in recipes %}

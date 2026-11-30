@@ -50,10 +50,6 @@ return [
         'per_page' => 12,
     ],
 
-    'home' => [
-        'newest_count' => 3,
-    ],
-
     // Texts and IDs that end up in the HTML generated from Markdown.
     'markdown' => [
         'heading_id_prefix' => 'abschnitt',

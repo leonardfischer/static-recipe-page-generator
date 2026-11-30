@@ -100,7 +100,6 @@ final readonly class PageGenerator
                 imagePath: $this->defaultImagePath(),
             ),
             'recipes' => $all->all(),
-            'newest' => $all->newest($this->config->newestCount),
         ]);
 
         return ['/'];

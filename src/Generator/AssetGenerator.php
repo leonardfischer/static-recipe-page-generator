@@ -73,10 +73,14 @@ final readonly class AssetGenerator
     /**
      * Static files such as the default OG image and the favicon (assets/static/).
      */
+    /**
+     * Copies assets/static/. Source files such as "background.original.jpg" (kept
+     * next to their compressed copies) are not published.
+     */
     public function copyStaticFiles(): void
     {
         foreach (glob($this->assetsDir . '/static/*') ?: [] as $file) {
-            if (is_file($file)) {
+            if (is_file($file) && !str_contains(basename($file), '.original.')) {
                 $this->output->copy($file, 'assets/static/' . basename($file));
             }
         }

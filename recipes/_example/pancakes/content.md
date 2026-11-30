@@ -29,13 +29,11 @@ Each item of this ordered list becomes one `HowToStep`.
 4. Let the batter rest for 15 minutes.
 5. Heat a lightly greased pan over medium heat and fry about 3 tbsp of batter per pancake until bubbles appear, then flip.
 
-## Checklist
+## Preparation
 
-Task lists can be ticked off on the website; the state is remembered in the browser.
-
-- [x] Read the recipe
-- [ ] Weigh the ingredients
-- [ ] Preheat the pan
+- Read the recipe
+- Weigh the ingredients
+- Preheat the pan
 
 ## Glossary
 

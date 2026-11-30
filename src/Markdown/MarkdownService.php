@@ -7,14 +7,16 @@ namespace Rezepte\Markdown;
 use League\CommonMark\Environment\Environment;
 use League\CommonMark\Event\DocumentParsedEvent;
 use League\CommonMark\Extension\Attributes\AttributesExtension;
+use League\CommonMark\Extension\Autolink\AutolinkExtension;
 use League\CommonMark\Extension\CommonMark\CommonMarkCoreExtension;
 use League\CommonMark\Extension\CommonMark\Node\Block\Heading;
 use League\CommonMark\Extension\CommonMark\Node\Inline\Image;
 use League\CommonMark\Extension\DescriptionList\DescriptionListExtension;
 use League\CommonMark\Extension\Footnote\FootnoteExtension;
-use League\CommonMark\Extension\GithubFlavoredMarkdownExtension;
 use League\CommonMark\Extension\HeadingPermalink\HeadingPermalinkExtension;
 use League\CommonMark\Extension\SmartPunct\SmartPunctExtension;
+use League\CommonMark\Extension\Strikethrough\StrikethroughExtension;
+use League\CommonMark\Extension\Table\TableExtension;
 use League\CommonMark\Extension\TableOfContents\TableOfContentsExtension;
 use League\CommonMark\MarkdownConverter;
 use League\CommonMark\Node\Block\Document;
@@ -24,6 +26,9 @@ use Symfony\Component\HtmlSanitizer\HtmlSanitizerConfig;
 /**
  * Encapsulates the complete Markdown processing:
  * CommonMark + GFM + extensions and HTML sanitizing.
+ *
+ * GFM task lists are deliberately not enabled: recipes are read, not ticked off,
+ * so "- [ ] item" stays a normal list item with the brackets as text.
  */
 final readonly class MarkdownService
 {
@@ -71,7 +76,10 @@ final readonly class MarkdownService
         ]);
 
         $environment->addExtension(new CommonMarkCoreExtension());
-        $environment->addExtension(new GithubFlavoredMarkdownExtension());
+        // GitHub Flavored Markdown without task lists (see class comment); raw HTML is escaped anyway.
+        $environment->addExtension(new AutolinkExtension());
+        $environment->addExtension(new StrikethroughExtension());
+        $environment->addExtension(new TableExtension());
         $environment->addExtension(new HeadingPermalinkExtension());
         $environment->addExtension(new TableOfContentsExtension());
         $environment->addExtension(new FootnoteExtension());
@@ -125,7 +133,6 @@ final readonly class MarkdownService
     {
         $config = (new HtmlSanitizerConfig())
             ->allowSafeElements()
-            ->allowElement('input', ['type', 'checked', 'disabled'])
             ->allowLinkSchemes(['http', 'https', 'mailto'])
             ->allowRelativeLinks()
             // Images must come from the recipe directory (checked during the build).

@@ -55,19 +55,6 @@ final readonly class RecipeCollection implements \IteratorAggregate, \Countable
     }
 
     /**
-     * Newest recipes by creation date; recipes without a "created" date are left out.
-     *
-     * @return list<Recipe>
-     */
-    public function newest(int $limit): array
-    {
-        $list = array_values(array_filter($this->recipes, static fn (Recipe $recipe): bool => $recipe->meta->created !== null));
-        usort($list, static fn (Recipe $a, Recipe $b): int => $b->meta->created <=> $a->meta->created);
-
-        return array_slice($list, 0, $limit);
-    }
-
-    /**
      * @return \ArrayIterator<int, Recipe>
      */
     public function getIterator(): \ArrayIterator

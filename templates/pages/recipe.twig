@@ -35,6 +35,18 @@
                     <dd class="col-6"><span class="difficulty difficulty-{{ meta.difficulty.value }}">{{ format.difficulty(meta.difficulty) }}</span></dd>
                 </dl>
 
+                {# Cooking mode: keeps the screen on (Screen Wake Lock API); shown by main.js only where supported. #}
+                <div class="wake-lock mb-3 js-wake-lock" hidden>
+                    <button type="button" class="btn btn-outline-primary btn-sm" aria-pressed="false"
+                            aria-describedby="wake-lock-hint">
+                        <span class="wake-lock-off">Bildschirm anlassen</span>
+                        <span class="wake-lock-on">Bildschirm bleibt an &#10003;</span>
+                    </button>
+                    <span id="wake-lock-hint" class="small text-body-secondary ms-2" role="status">
+                        Praktisch beim Kochen: Das Display schaltet sich nicht ab.
+                    </span>
+                </div>
+
                 {% if meta.tags is not empty %}
                     <ul class="list-inline mb-2" aria-label="Schlagwörter">
                         {% for tag in meta.tags %}

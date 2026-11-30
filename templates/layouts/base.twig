@@ -5,6 +5,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#2b1e16">
     <title>{{ page.title ? page.title ~ ' – ' ~ site.name : site.name }}</title>
     <meta name="description" content="{{ page.description }}">
     {% if site.robots.noIndex %}
@@ -35,7 +36,7 @@
 <a class="visually-hidden-focusable btn btn-light position-absolute m-2" href="#inhalt">Zum Inhalt springen</a>
 
 <header>
-    <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom" aria-label="Hauptnavigation">
+    <nav class="navbar navbar-expand-lg site-navbar" data-bs-theme="dark" aria-label="Hauptnavigation">
         <div class="container">
             <a class="navbar-brand fw-semibold" href="{{ url('/') }}">{{ site.name }}</a>
             <button class="navbar-toggler js-nav-toggle" type="button"
@@ -59,7 +60,7 @@
                         <label class="visually-hidden" for="nav-search">Rezepte durchsuchen</label>
                         <input class="form-control form-control-sm me-2" type="search" name="q" id="nav-search"
                                placeholder="Rezept suchen …">
-                        <button class="btn btn-sm btn-outline-primary" type="submit">Suchen</button>
+                        <button class="btn btn-sm btn-primary" type="submit">Suchen</button>
                     </form>
                 {% endblock %}
             </div>
@@ -71,12 +72,12 @@
     {% block content %}{% endblock %}
 </main>
 
-<footer class="border-top py-4 mt-5 bg-body-tertiary">
-    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2 small text-body-secondary">
+<footer class="site-footer py-4 mt-5">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2 small">
         <span>&copy; {{ 'now'|date('Y') }} {{ site.name }}</span>
         <nav aria-label="Kategorien">
             {% for category in navigation %}
-                <a class="link-secondary me-3" href="{{ url(category.urlPath) }}">{{ category.name }}</a>
+                <a class="me-3" href="{{ url(category.urlPath) }}">{{ category.name }}</a>
             {% endfor %}
         </nav>
     </div>

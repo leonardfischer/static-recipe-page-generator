@@ -31,7 +31,6 @@ final readonly class SiteConfig
         public string $assetsDir,
         public ?string $defaultImage,
         public int $perPage,
-        public int $newestCount,
         public string $headingIdPrefix,
         public string $permalinkTitle,
         public array $vendorAssets,
@@ -39,8 +38,8 @@ final readonly class SiteConfig
         if (filter_var($baseUrl, FILTER_VALIDATE_URL) === false || preg_match('#^https?://#', $baseUrl) !== 1) {
             throw new ConfigException(sprintf('Invalid base_url "%s".', $baseUrl));
         }
-        if ($perPage < 1 || $newestCount < 0) {
-            throw new ConfigException('pagination.per_page must be >= 1 and home.newest_count >= 0.');
+        if ($perPage < 1) {
+            throw new ConfigException('pagination.per_page must be >= 1.');
         }
     }
 
@@ -84,7 +83,6 @@ final readonly class SiteConfig
             assetsDir: $path('assets'),
             defaultImage: $value->optionalString('default_image'),
             perPage: $value->int('pagination.per_page'),
-            newestCount: $value->int('home.newest_count'),
             headingIdPrefix: $value->string('markdown.heading_id_prefix'),
             permalinkTitle: $value->string('markdown.permalink_title'),
             vendorAssets: $value->vendorAssets('vendor'),

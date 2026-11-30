@@ -38,35 +38,6 @@
     </section>
 
     <div class="container">
-        <section class="mb-5 js-default-section" aria-labelledby="categories-heading">
-            <h2 id="categories-heading" class="h3 mb-3">Kategorien</h2>
-            <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3">
-                {% for category in navigation %}
-                    <div class="col">
-                        <a class="card category-card h-100 text-decoration-none" href="{{ url(category.urlPath) }}">
-                            <div class="card-body">
-                                <h3 class="h5 card-title mb-1">{{ category.name }}</h3>
-                                <p class="card-text small text-body-secondary mb-0">
-                                    {{ category.count }} {{ category.count == 1 ? 'Rezept' : 'Rezepte' }}
-                                </p>
-                            </div>
-                        </a>
-                    </div>
-                {% endfor %}
-            </div>
-        </section>
-
-        {% if newest is not empty %}
-            <section class="mb-5 js-default-section" aria-labelledby="newest-heading">
-                <h2 id="newest-heading" class="h3 mb-3">Neueste Rezepte</h2>
-                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-                    {% for recipe in newest %}
-                        <div class="col">{% include 'components/recipe-card.twig' with {recipe: recipe} only %}</div>
-                    {% endfor %}
-                </div>
-            </section>
-        {% endif %}
-
         <section aria-labelledby="all-heading">
             <div class="d-flex flex-wrap justify-content-between align-items-baseline mb-3 gap-2">
                 <h2 id="all-heading" class="h3 mb-0">Alle Rezepte</h2>
